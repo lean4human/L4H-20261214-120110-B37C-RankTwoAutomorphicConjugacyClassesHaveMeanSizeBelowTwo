@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120110-B37C-RankTwoAutomorphicConjugacyClassesHaveMeanSizeBelowTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c5af51b8371821e3d92a0af313962448c92490d24a97e97e5036359c3fe844d6",
+      "source": {
+        "revision": "470c93b136094fb628975d37043dae2c085ac2aa",
+        "path": "README.md",
+        "sha256": "5e94773a22be5f0244ffb01f370835eba6d873c3aa184c3899229aa3cc20fede",
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "arXiv:1307.8216v2. Section 5, Enumeration, printed and PDF page 22, the first of the two questions on expected class size.",
+        "prior_credit": "Bobbe Cooper and Eric Rowland posed the question and reported numerical results through length twenty. They credit the anonymous referee with pointing out that enumerating classes by size would determine the expectation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, choose uniformly among all automorphic conjugacy classes $W$ in $F_2$ whose minimal words have length $n$. The size of $W$ is the number of vertices of $\\Gamma(W)$. Does the expected size lie in $[1,2)$ for every $n\\ge 0$?\n\nEquivalently, let $C_n$ be the number of these classes and let $S_n$ be the sum of their sizes. Is it true that\n$$C_n\\le S_n<2C_n\\qquad\\text{for every }n\\ge 0?$$",
+          "title": "Cooper–Rowland’s upper bound on the mean size of automorphic conjugacy classes",
+          "value": "The bound asks how frequent large classes are across each entire length stratum. It complements the paper’s classification and bounds on individual classes."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，从 $F_2$ 中极小词长度为 $n$ 的全部自同构共轭类 $W$ 中等概率选取一个。以图 $\\Gamma(W)$ 的顶点数作为 $W$ 的大小。对每个 $n\\ge 0$，这个大小的期望是否都落在 $[1,2)$ 内？\n\n等价地，设 $C_n$ 为这些类的个数，$S_n$ 为各类大小之和。是否对每个 $n\\ge 0$ 都有\n$$C_n\\le S_n<2C_n?$$",
+          "title": "Cooper–Rowland 关于自同构共轭类平均大小的上界问题",
+          "value": "这个上界刻画各极小词长度下较大类对整体平均值的影响，补充了原文对单个类的分类和大小上界。"
+        }
+      }
+    }
+  }
 }
