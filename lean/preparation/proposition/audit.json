@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时 C₀ = S₀ = 1。均值等于一满足闭端点，均值等于二违反严格上界。",
+      "clause": "mean-bound",
+      "conclusion": "均值恰为 Sₙ/Cₙ。用正的 Cₙ 清分母，均值在 [1, 2) 内当且仅当 Cₙ ≤ Sₙ 且 Sₙ < 2Cₙ。每类至少有一个顶点，所以因纤维非空而有第一项，原问的统一上界由第二项表达。",
+      "definitions": "classes 是长度 n 的全自同构商的 Nat.card，即 Cₙ。vertices 是同一层的 J 商的 Nat.card。顶点商到类商的各个纤维分别为各 Γ(W) 的顶点集，因此 vertices 是 Sₙ。",
+      "dependencies": "依赖两个商的有限性、自同构作用下的阿贝尔化以及有限满射的纤维计数。Nat.card 在这两个有限域上取实际基数。",
+      "hypotheses": "样本是该层全部自同构共轭类，每类取样权重为 1/Cₙ。固定长度的四字母列表有限，两商有限。类数为正由每层的极小代表见证。",
+      "nonvacuity": "基元 a 的 n 次幂在全自同构轨道中有最小长度 n。任一自同构的阿贝尔化为整数可逆矩阵，第一列是本原向量，故 aⁿ 的像的阿贝尔化向量的坐标绝对值之和至少为 n。每个字母在阿贝尔化中贡献一个有符号单位向量，任何表示该像的列表长度都至少为 n。",
+      "quantifiers": "对任意 n : ℕ 都要求同一计数式。原问的 for all n ≥ 0 与 Lean 的全称量词覆盖同一范围。",
+      "scope_and_credit": "README 第 5–8 行和 Target.lean 第 34–38 行逐字命中。对应 Cooper 与 Rowland 的 arXiv:1307.8216v2，第 5 节第 22 页第一问。该页分别记录有限计算、匿名审稿人的枚举观察和随后的极限问句。https://arxiv.org/pdf/1307.8216v2#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空列表代表单位元，轨道仅含单位元。其他代表的长度也为非负整数，每个轨道的约化长度集合有最小值。",
+      "clause": "minimal-words-and-classes",
+      "conclusion": "极小列表对应约化词长达到轨道最小值的元素。反向地，若 w 是该类的约化极小代表，则同轨道任一 v 的列表长度至少是其求值的约化词长，后者至少为 w 的长度。CooperRowlandClasses n 对这些代表按同一全自同构轨道取商。",
+      "definitions": "FreeGroup (Fin 2) 给出固定双基的自由群。Fin 2 × Bool 表示带符号基字母，true 表示正字母。按顺序乘积求值。MulEquiv 给出群自同构，CooperRowlandMinimalWords n 以长度等于 n 与轨道极小性选取代表。",
+      "dependencies": "使用自由群的约化正规形、自然数的最小值原理和群自同构的恒等、逆及复合。轨道关系本身是等价关系，Quot 取的正是这些等价类。",
+      "hypotheses": "比较 v 的前提是其求值属于 w 的自同构轨道。这也允许恒等自同构和内自同构。若 w 有可消去的逆字母对，可用同一元素的更短列表违反极小性。",
+      "nonvacuity": "每个元素有唯一的约化词表示，每个轨道都有实现其最小长度的约化代表。固定基元给出长度一的例子，基元的各次幂见证其他层。",
+      "quantifiers": "任取有符号列表 w，cooperRowlandMinimal 对每个有符号列表 v 检查同轨道时的长度比较。轨道关系中的存在量词遍及所有群自同构。",
+      "scope_and_credit": "README 第 16 行与 Target.lean 第 3–24 行逐字命中。对应 Cooper 与 Rowland 的 arXiv:1307.8216v2，第 1 节第 1–2 页的 F₂、极小性、自同构共轭与四字母约化表示。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等置换、全不翻号与单位共轭元给出自反性。单位元在任意此类作用下固定。代表具有对称性时由轨道商识别。",
+      "clause": "graph-vertices",
+      "conclusion": "Lean 的见证关系恰为极小代表之间的 J 轨道关系。由于 J 中每个元素都是全自同构，顶点商到类商的映射良定义并满射。类 W 上方的纤维由 W 中的极小代表按 J 取商，逐一对应 Γ(W) 的顶点。",
+      "definitions": "perm 重排基元，flip 按原基元索引决定是否反转符号，给出带符号基置换 σ。等式把后一个列表的求值写成 g σ(x) g⁻¹。第 2 页的八个 Type I 置换正是这些保持逆元的四字母置换。",
+      "dependencies": "依赖自由群基映射的延拓、带符号置换的群结构、内自同构正规性及商映射的纤维分解。类大小只涉及图的顶点，即使顶点带有环也只计一次。",
+      "hypotheses": "两代表均属于固定长度 n 的极小词子类型。内自同构子群在全自同构群中正规，因为 α ∘ Inn(g) ∘ α⁻¹ = Inn(α(g))。带符号置换组成子群，所以 J 的任意生成词都可合并为一次带符号置换后接一次内共轭。",
+      "nonvacuity": "每个自同构类至少含一个极小代表，从而至少有一个顶点。固定长度域有限，所有纤维及全层顶点数都有限。",
+      "quantifiers": "对同一 n 的任意两极小列表，顶点关系存在量化一个基置换、每个基元的翻号位和一个共轭元。顶点总数涵盖该层每个自同构轨道。",
+      "scope_and_credit": "README 第 18 行前两句和 Target.lean 第 22–32 行逐字命中。对应 Cooper 与 Rowland 的 arXiv:1307.8216v2，第 1 节第 2 页的 Type I 置换及第 2 节第 5 页的 J 与 Γ(W) 顶点定义。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 的类是附录 B 零长度行的唯一 R4 根类，单位元类的图有一个顶点。此时等概率取样的唯一结果大小为一。",
+      "clause": "all-classes-and-length-zero",
+      "conclusion": "Lean 的 Cₙ 与 Sₙ 计入根类和非根类。零长度的唯一原始列表是空列表，它满足极小性且求值为单位元。两个商在该层各有一个元素，符合论文的零长度样本。",
+      "definitions": "长度层由列表长度恰为 n 及全轨道极小性确定。两个商都以此子类型为输入，根类和非根类在其中按相同的轨道关系处理。",
+      "dependencies": "使用列表长度为零时的唯一性、空乘积、自然数非负性及两个商的代表映射。源范围依据第 20–22 页及附录 B 的零长度行。",
+      "hypotheses": "源问的 random class 由给定的极小词长限定。第 21 页明确以全部类讨论单顶点类的比例，且第 22 页明确包含 n = 0。第 20 页以非根类为主的枚举语境与均值问句的取样范围应分别按各段原文理解。",
+      "nonvacuity": "零层的见证为空列表。第 20 页列出任意 n ≥ 0 的权重零类，其代表为 aⁿ。阿贝尔化的长度下界也使这一代表在每个 n 的极小词子类型中成立。",
+      "quantifiers": "每个 n ≥ 0 的取样域包含该层全部自同构类。根类和非根类都满足同一个成员条件。",
+      "scope_and_credit": "README 第 18 行末两句和 Target.lean 第 19–32 行逐字命中。源为 Cooper 与 Rowland 的 arXiv:1307.8216v2。第 20–22 页给出取样语境，第 26 页附录 B 给出零长度行。https://arxiv.org/pdf/1307.8216v2#page=20 https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=22 https://arxiv.org/pdf/1307.8216v2#page=26",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65b389153322ed4908dc36a81ab6c508dcec6ca37c9fe096553785abec183c5f",
+  "repository": "lean4human/L4H-20261214-120110-B37C-RankTwoAutomorphicConjugacyClassesHaveMeanSizeBelowTwo",
+  "reviewer_operation": "site-review-pvXlHs2329FRN1DjV5zhl2vpVO_MMxfUU8QGsy-f58M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "登记与已发布修订均为 1，冻结提交为 470c93b136094fb628975d37043dae2c085ac2aa。评审坐标与前次回执的正文一致，仓库、原稿、目标及发布目录均指向该冻结版本。README 第 1、5–8、12、16–18 行的英文标题、题面、出处、定义及假设与登记及业务原稿逐字一致。中英文登记与业务原稿一致，中文保留全体类的等概率取样、非负词长、左端闭与右端开以及等价的计数式。冻结目标的 UTF-8 字节含末尾换行，与业务原稿中的目标文件、业务请求及登记中解码的 Lean 文本一致。其 SHA-256 为 c5af51b8371821e3d92a0af313962448c92490d24a97e97e5036359c3fe844d6，与冻结坐标一致。四组引文及 Lean 片段均在相应冻结文件中连续逐字命中。\n\n论文首页印有 Bobbe Cooper 与 Eric Rowland 的署名及 arXiv:1307.8216v2 的 2014 年 4 月 22 日版本日期。第 5 节第 22 页原问为 “Does the expected size of a random class lie in the interval [1, 2) for all n ≥ 0?” 第一项登记引用指向此问，open-as-of 日期对应所引版本。作者报告 0 ≤ n ≤ 20 的均值在 [1, 1.76) 内，n = 20 时约为 1.18，并明确将按类大小枚举即可确定期望的观察归功于匿名审稿人。紧接的趋于一问题有独立的极限结论。第 2 页定理 1.1 在 n ≥ 9 时给出各个类至多有 n − 5 个顶点的界。全长严格均值上界仍是所引版本的问句。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=22\n\n第 1–2 页提供自由群和极小性定义。第二项登记引用对应第 2 节第 5 页的顶点定义，第三项对应附录 B 第 26 页按图型的计数与零长度行。第 20 页对非根类的范围说明服务于前面的枚举猜想。第 21 页转而以全部类为分母讨论单顶点类所占比例，第 22 页使用无修饰的 random class 并明列 n = 0。附录 B 在 n = 0 只列一个 R4 根类，支持逐长取全体类的读取。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=20 https://arxiv.org/pdf/1307.8216v2#page=21 https://arxiv.org/pdf/1307.8216v2#page=22 https://arxiv.org/pdf/1307.8216v2#page=26\n\n逐条核对覆盖全称词长、极小代表、全自同构类、顶点的 J 商、根类及非根类、零长度与严格不等号。由有限非空的类商和顶点商的纤维分解，均匀期望和 Lean 的自然数计数不等式双向等价。登记的提出者、引用定位、既有成果归功及开放问题类别均与所引版本相符。",
+  "source_digest": "5e94773a22be5f0244ffb01f370835eba6d873c3aa184c3899229aa3cc20fede",
+  "target_id": "proposition"
+}

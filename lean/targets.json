@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c5af51b8371821e3d92a0af313962448c92490d24a97e97e5036359c3fe844d6",
-      "source": {
-        "revision": "470c93b136094fb628975d37043dae2c085ac2aa",
-        "path": "README.md",
-        "sha256": "5e94773a22be5f0244ffb01f370835eba6d873c3aa184c3899229aa3cc20fede",
-        "authors": [
-          "Bobbe Cooper",
-          "Eric Rowland"
-        ],
-        "locator": "arXiv:1307.8216v2. Section 5, Enumeration, printed and PDF page 22, the first of the two questions on expected class size.",
-        "prior_credit": "Bobbe Cooper and Eric Rowland posed the question and reported numerical results through length twenty. They credit the anonymous referee with pointing out that enumerating classes by size would determine the expectation."
-      },
       "reading": {
         "en": {
           "statement": "For each nonnegative integer $n$, choose uniformly among all automorphic conjugacy classes $W$ in $F_2$ whose minimal words have length $n$. The size of $W$ is the number of vertices of $\\Gamma(W)$. Does the expected size lie in $[1,2)$ for every $n\\ge 0$?\n\nEquivalently, let $C_n$ be the number of these classes and let $S_n$ be the sum of their sizes. Is it true that\n$$C_n\\le S_n<2C_n\\qquad\\text{for every }n\\ge 0?$$",
@@ -36,7 +23,44 @@
           "title": "Cooper–Rowland 关于自同构共轭类平均大小的上界问题",
           "value": "这个上界刻画各极小词长度下较大类对整体平均值的影响，补充了原文对单个类的分类和大小上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0 时只有空列表，求值为单位元，极小条件成立。两个商各有一个元素，原文的边界对应附录 B 的唯一 R4 根类。此时均值为一，严格上界成立。https://arxiv.org/pdf/1307.8216v2#page=26",
+        "correspondence": {
+          "conclusion": "每层类数 Cₙ 与所有类的顶点总数 Sₙ 满足 Cₙ ≤ Sₙ < 2Cₙ。因 Cₙ 为正，这等价于均值至少为一且严格小于二。",
+          "correspondence": "Lean 以有符号基字母列表求值，通过比较同自同构轨道中所有列表的长度选取极小代表。对同一长度的极小列表分别按全自同构和 J 取商。由 J 包含于全自同构群，顶点商到类商的纤维就是各类的顶点集。两商有限，故相应的自然数基数为 Cₙ 和 Sₙ。",
+          "definitions": "论文第 1–2 页用固定基的约化词长定义秩二自由群的极小词及自同构共轭类。第 2 节第 5 页将图的顶点定义为类中极小词在内自同构和带符号基置换所生成的群 J 下的轨道。类大小为顶点数。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=5",
+          "hypotheses": "对每个自然数 n，从极小词长恰为 n 的全部类中等概率取样。样本包括根类和非根类。目标对 n 全称量化，固定秩二及有符号二元基，适用范围涵盖所有词长及类大小。",
+          "reviewer": "site-review-pvXlHs2329FRN1DjV5zhl2vpVO_MMxfUU8QGsy-f58M",
+          "scope": "核对同一冻结修订的题目专属 README、Target.lean 字节、登记双语题面与引用、固定论文及前次评审。评审覆盖逐长的均值问句。第 22 页下一问讨论均值趋于一。第 2 页定理 1.1 及第 20–22 页的枚举题涉及单类上界或限定子族。Lean 对应关系通过静态阅读核对。https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=22",
+          "source_statement": "Bobbe Cooper 与 Eric Rowland，《Classification of automorphic conjugacy classes in the free group on two generators》，arXiv:1307.8216v2，2014 年 4 月 22 日。第 5 节 Enumeration 的印刷页和 PDF 第 22 页上，源题是关于期望类大小的第一个无编号问句。README 第 5–8 行同时给出均值和等价的计数形式，第 12 行注明出处。https://arxiv.org/pdf/1307.8216v2#page=22"
+        },
+        "dependencies": "目标只导入 Mathlib。对应论证使用自由群约化、内自同构的正规性、阿贝尔化及有限商映射的纤维计数。论文定理 1.1 和有限长度计算提供问题背景。在核读的固定档案中，相关书面成果覆盖权重五枚举、正奇权重子族和辅助计算，同一全称均值界的解答未见于这些材料。",
+        "domains": "词是四个有符号基字母上的有限列表。对每个 n，两个商都由长度恰为 n 且满足轨道极小性的列表生成。长度、类数和顶点总数用自然数。",
+        "evidence": {
+          "audit_sha256": "f5ad78ccddfb1a3d6536fc9e76fe102f4efd1d25f8fd3c60fdc86cb4b5545e90",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65b389153322ed4908dc36a81ab6c508dcec6ca37c9fe096553785abec183c5f"
+        },
+        "nonvacuity": "每层都有固定基元的 n 次幂所代表的类。其任一自同构像的阿贝尔化向量是 n 倍本原整数向量，坐标绝对值之和至少为 n，并且任何表示该元素的列表长度都至少为此值。原列表长为 n，所以是极小代表。",
+        "preparer": "site-publication-470c93b136094fb628975d37043dae2c085ac2aa",
+        "reviewer": "site-review-pvXlHs2329FRN1DjV5zhl2vpVO_MMxfUU8QGsy-f58M",
+        "source_sha256": "5e94773a22be5f0244ffb01f370835eba6d873c3aa184c3899229aa3cc20fede",
+        "target_digest": "c5af51b8371821e3d92a0af313962448c92490d24a97e97e5036359c3fe844d6"
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "arXiv:1307.8216v2. Section 5, Enumeration, printed and PDF page 22, the first of the two questions on expected class size.",
+        "path": "README.md",
+        "prior_credit": "Bobbe Cooper and Eric Rowland posed the question and reported numerical results through length twenty. They credit the anonymous referee with pointing out that enumerating classes by size would determine the expectation.",
+        "revision": "470c93b136094fb628975d37043dae2c085ac2aa",
+        "sha256": "5e94773a22be5f0244ffb01f370835eba6d873c3aa184c3899229aa3cc20fede"
+      },
+      "state": "ready",
+      "target_digest": "c5af51b8371821e3d92a0af313962448c92490d24a97e97e5036359c3fe844d6"
     }
   }
 }
